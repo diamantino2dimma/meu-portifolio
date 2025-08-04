@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="icon\icon.ico">
+    <title>Diamantino Mitendo Massaqui</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: black;
+            color: #fff;
+            line-height: 1.6;
+            animation: opacidade 1s ease-in-out;
+        }
+        
+        @keyframes opacidade {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(10px);
+            }
+        }
+        
+        header {
+            background: black;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        header img {
+            width: 140px;
+            height: 140px;
+            border: none;
+            border-radius: 100%;
+            margin-bottom: 1rem;
+            transition: transform 0.5s ease;
+            box-shadow: 0px 0px 20px 10px #00d266;
+            animation: piscar 4.8s ease infinite;
+            -webkit-box-align: end;
+        }
+        
+        @keyframes piscar {
+            0%,
+            100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        header img:hover {
+            transform: scale(1.2);
+        }
+        
+        header h1 {
+            font-size: 1.5rem;
+            color: #00d266;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            color: #00d266;
+        }
+        
+        nav {
+            height: 4%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: black;
+        }
+        
+        nav a {
+            text-decoration: none;
+            background: black;
+            color: #00d266;
+            padding-left: 30px;
+            height: 40px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        nav a:hover {
+            background: #00d266;
+            color: black;
+        }
+        
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem;
+            gap: 1rem;
+        }
+        
+        .card {
+            position: ralactive;
+            margin-top: 30px;
+            background: black;
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: #00d266;
+            font-weight: 600;
+            width: 30%;
+            filter: blur(2px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 1s ease;
+        }
+        
+        .bordas::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            animation: borda-grirar 4s linear infinite;
+            margin-left: -7%;
+        }
+        
+        @keyframes borda-grirar {
+            0% {
+                border-top-color: #00d266;
+                border-left-color: transparent;
+                border-bottom-color: transparent;
+                border-right-color: transparent;
+            }
+            25% {
+                border-top-color: transparent;
+                border-left-color: #00d266;
+            }
+            50% {
+                border-left-color: transparent;
+                border-bottom-color: #00d266;
+            }
+            75% {
+                border-bottom-color: transparent;
+                border-right-color: #00d266;
+            }
+            100% {
+                border-right-color: transparent;
+                border-top-color: #00d266;
+            }
+        }
+        
+        .card:hover {
+            transform: scale(1.03);
+            filter: blur(0px);
+        }
+        
+        footer {
+            background: #00d266;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            color: black;
+            border-radius: 100px;
+            font-weight: bold;
+            border: 4px double #00d266;
+        }
+        
+        #fechar {
+            padding: 0.6rem 1.2rem;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        #fechar:hover {
+            background: #00d266;
+            border: 1px solid black;
+            color: black;
+        }
+        
+        #contactar:hover {
+            color: black;
+        }
+        
+        #cursos {
+            background-color: black;
+            color: white;
+            border: none;
+            font-weight: bold;
+            height: 40px;
+            padding-left: 20px;
+            padding-right: 20px;
+            transition: background 0.3s;
+        }
+        
+        #cursos:hover {
+            border: none;
+        }
+        
+        #solicitar {
+            border: none;
+            border-bottom: 1px solid #00d266;
+            border-radius: 0px;
+            height: 40px;
+            background: black;
+            color: white;
+            transition: background 0.3s;
+            border-radius: 10px;
+        }
+        
+        #solicitar:hover {
+            background: #00d266;
+            color: black;
+            font-weight: bold;
+        }
+        
+        #contactar {
+            background: black;
+            color: #00d266;
+            border: 1px solid #00d266;
+            padding: 5px 10px 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: background 1s;
+        }
+        
+        #contactar:hover {
+            color: black;
+            background: #00d266;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            nav a {
+                display: block;
+                transition: background 0.5s;
+            }
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 90%;
+            }
+        }
+        
+        #open_contato {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(30px);
+            z-index: 999;
+            display: none;
+        }
+        
+        #div_contacto {
+            padding-top: 1%;
+            text-align: center;
+            align-items: center;
+            background: #00d266;
+            height: 60%;
+            width: 45%;
+            margin-top: 5%;
+            margin-left: 25%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px #0b3a37;
+            color: black;
+        }
+        
+        .botao-container {
+            margin-top: 30%;
+            margin-left: 45%;
+            position: absolute;
+            width: 10%;
+            height: 20px;
+            cursor: wait;
+        }
+        
+        .borda-lados::before,
+        .borda-lados::after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .borda-lados::before {
+            left: 0;
+            background: #00d266;
+            box-shadow: 5px 0px 50px #ffff1e;
+            animation: piscar 3s ease infinite;
+        }
+        
+        .borda-lados::after {
+            right: 0;
+            background: #00d266;
+            box-shadow: 5px 0px 50px #38ff85;
+            animation: piscar 2s ease infinite;
+        }
+        
+        .borda-lados {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            animation: girar 0.8s linear infinite reverse;
+        }
+        
+        @keyframes girar {
+            0% {
+                transform: rotate(100deg);
+            }
+            100% {
+                transform: rotate(860deg);
+            }
+        }
+    </style>
+
+</head>
+
+<body id="corpo">
+    <header id="cabeca" style="display: none;">
+        <img src="#" alt="Diamantino" id="perfil">
+        <h1 stele="font-size: 16px; " id="nomeProprietario"></h1>
+        <p>Programador Web | Segurança Cibernética | Desenvolvedor de Aplicativos | Criação de Banco de Dados sQL| Automação de tarefas</p>
+    </header>
+
+    </div>
+
+
+    <div class="botao-container" id="processador">
+        <div class="borda-lados"> </div>
+    </div>
+
+    <div id="open_contato">
+        <div id="div_contacto">
+            <h3 style="margin-top: 1%; font-size:13px ;">Escolha a forma que pretendes me contactar</h3>
+            <label style="display: none;  font-size:14px" id="numeroWhatsApp">WhatsApp:  <strong style="margin-left: 10px; text-decoration: underline; cursor: default; margin-top: 10%; ">📞 +244 939 348 805 </strong> </label>
+
+            <div style="margin-top: 5%;">
+
+                <a href="https://web.facebook.com/diamantinomassaquoi.fam" style="color: white;"> <img src="Imagens\facebook.png" style="width:40px; height: 40px;"></a>
+                <a href="https://www.youtube.com/channel/UCTE5XkMXTqmGi_BHJQNC3lw" style="color: white;"><img src="Imagens\youtube.png" style="width:40px; height: 40px;"></a>
+                <a href="https://github.com/diamantino2dimma/Meu-DIMMA-Game" style="color: white;"><img src="Imagens\github.png" style="width:40px; height: 40px;"></a><br>
+
+                <a onclick="verNumero()" style="color: white;"><img src="Imagens\whatApp.png" style="width:40px; height: 40px; border-radius:30px ;"></a>
+                <a href="" style="color: white;"><img src="Imagens\mail.png" style="width:40px; height: 40px;"></a>
+
+
+            </div>
+            <button onclick="fecharDivConatcto()" id="fechar">Fechar</button>
+        </div>
+    </div>
+
+
+    <nav style="display: none;" id="navegacoes">
+
+        <a href="#sobre_mim" onclick="NormaLizarSection1()">Sobre mim</a>
+        <a href="#projectos" onclick="NormaLizarSection2()">Projectos</a>
+        <a href="#servicos" onclick="NormaLizarSection3()">Serviços</a>
+        <a href="#contacto" onclick="NormaLizarSection4()">Contacto</a>
+
+        <select id="cursos">
+        <option value="Solicitar um curso de?">Solicitar um curso de?</option>
+        <option value="Python">Python</option>  
+        <option value="HTML">HTML</option>
+        <option value="Css">Css</option>
+        <option value="JavaScript">JavaScript </option>
+    </select>
+        <input id="solicitar" type="button" value="Clique aqui para solicitar o curso escolhido" onclick="solicitar_curso()">
+
+
+    </nav>
+
+    <main class="menu" style="display:none;" id="conteudo">
+
+        <section class="card" id="sobre_mim">
+            <div class="bordas"></div>
+            <h2>Sobre mim</h2>
+            <p>Sou <strong>Diamantino Mitendo Massaqui</strong>, tenho 17 anos, estudo no IPIL e CEO da DIMMA atuo como programador web e segurança cibernética e muito mas. Já estou nesse mundo há 3 anos e meu foco é ensinar e evoluir uma determinada sociedade</p>
+        </section>
+
+        <section class="card" id="projectos">
+            <div class="bordas"></div>
+            <h2>Projetos</h2>
+            <p>Criei sites responsivos, sistemas de login seguros e já participei de análises de vulnerabilidades usando ferramentas como Nmap e Metasploit. Sou o autor da <strong><a href="" style="color:#3115ffec;">DIMMA GAME</a></strong>.Construí o MiniChat
+                Boot Chamado<a href="" style="color: blue; font-weight: bold;"> DIMMAIA</a> </p>
+        </section>
+
+        <section class="card" id="servicos">
+            <div class="bordas"></div>
+            <h2>Serviços</h2>
+            <ol>
+                <li>💻 Criação de Sites</li>
+                <li>🛠️ Testes de Penetração Éticos</li>
+                <li>📱 Otimização para Mobile</li>
+                <li>🐍 Altomação com Python </li>
+                <li>📱Criação de Aplicativos Mobile </li>
+                <li>Criação de Banco de Dados sQL </li>
+                <li>Criação de Fire Base </li>
+            </ol>
+        </section>
+
+        <section class="card" id="contacto">
+            <div class="bordas"></div>
+            <h2>Contacto</h2>
+            <p>Quer conversar ou contratar? Clica no botão abaixo 👇🏽</p>
+
+            <button id="contactar" onclick="contactar()">Solicitar os serviços</button>
+        </section>
+    </main>
+
+
+    <footer style="display: none;" id="footer">
+        <p>© 2025 Diamantino Mitendo Massaqui. Todos os direitos reservados de 2025. 🇦🇴</p>
+
+    </footer>
+
+    <script>
+        const section1 = document.getElementById("sobre_mim");
+        const section2 = document.getElementById("projectos");
+        const section3 = document.getElementById("servicos");
+        const section4 = document.getElementById("contacto");
+
+        const texto = "DIAMANTINNO MITENDO MASSAQUI";
+        const elemento = document.getElementById("nomeProprietario");
+
+        let i = 0;
+        let digitando = true;
+
+        function loopTexto() {
+            if (digitando) {
+                if (i < texto.length) {
+                    elemento.textContent += texto.charAt(i);
+                    i++;
+                    setTimeout(loopTexto, 50); // velocidade da digitação
+                } else {
+                    digitando = false;
+                    setTimeout(loopTexto, 1000); // pausa depois de digitar tudo
+                }
+            } else {
+                if (i > 0) {
+                    elemento.textContent = texto.substring(0, i - 1);
+                    i--;
+                    setTimeout(loopTexto, 50); // velocidade ao apagar
+                } else {
+                    digitando = true;
+                    setTimeout(loopTexto, 500); // pausa antes de começar de novo
+                }
+            }
+        }
+        loopTexto(); // iniciar o loop
+
+
+        //PEGAR TODOS O LAYOUT:::::::::::::::::::::::::::::::::::::
+        const press = document.getElementById("processador");
+        const header = document.getElementById("cabeca");
+        const nav = document.getElementById("navegacoes");
+        const menu = document.getElementById("conteudo");
+        const footer = document.getElementById("footer");
+        const select = document.getElementById("cursos");
+
+        //FUNÇÃO PARA PROCESSAR ANTES DE MOSTRAR TODO CONTÉDO DA PAGINA::::::::::
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+
+                press.style.display = "none";
+                header.style.display = "block";
+
+                setTimeout(function() {
+                    nav.style.display = "flex";
+                }, 3000)
+
+                setTimeout(function() {
+                    menu.style.display = "flex";
+
+                    footer.style.display = "block";
+                }, 2000)
+
+            }, 13000);
+
+
+        });
+
+        //CRIAR UMA LISTAS DAS IMAGENS DE PERFIL::::::::::::::::::::::::::::::
+        const fotos = ["perfis/2.jpg", "perfis/1.jpg", "perfis/3.jpg",
+
+            "perfis/4.jpg", "perfis/5.jpg", "perfis/6.jpg",
+
+            "perfis/7.jpg", "perfis/8.jpg", "perfis/9.jpg"
+        ];
+
+        const perfil_imagem = document.getElementById('perfil');
+        let index = 0;
+        // FUNÇÃO PARA TROCAR AS IMAGENS DE PERFIL EM CADA 3 SEGUNDOS
+        setInterval(() => {
+            index = (index + 1) % fotos.length;
+            perfil_imagem.src = fotos[index];
+        }, 3000);
+
+        function verNumero() {
+            document.getElementById("numeroWhatsApp").style.display = "block";
+        };
+
+        function contactar() {
+            document.getElementById("open_contato").style.display = "block";
+        };
+
+        function fecharDivConatcto() {
+            document.getElementById("open_contato").style.display = "none";
+        }
+
+        function solicitar_curso() {
+            const tipo_curso = document.getElementById("cursos").value.trim();
+            const solicitar = "Solicitar um curso de?";
+            const python = "Python";
+            const html = "HTML";
+            const css = "Css";
+            const javaScript = "JavaScript";
+            if (tipo_curso === python) {
+                window.location.href = "Cursos de Python/Python_Geral.html"
+            } else if (tipo_curso === solicitar) {
+                console.log("Do you have need change course...")
+            } else if (tipo_curso === html) {
+                window.location.href = "Curso de Html/videos de curso de html.html"
+            } else if (tipo_curso == css) {
+                window.location.href = "Curso de Css/css curso.html"
+            } else if (tipo_curso == javaScript) {
+                window.location.href = "Curso de javaScript/aulas_js.html"
+            };
+        }
+    </script>
+</body>
+
+</html>
